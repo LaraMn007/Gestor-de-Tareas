@@ -1,1 +1,104 @@
-/* You can add global styles to this file, and also import other style files */
+/* Reset suave y tipografía */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #1e2f4e;
+}
+
+/* Contenedores principales */
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 28px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.12), 0 4px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Botones */
+button {
+  background: #5b8cb8;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.8rem;
+  border-radius: 60px;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 16px -6px rgba(91, 140, 184, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+button:hover {
+  background: #4a7aa3;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -8px rgba(91, 140, 184, 0.35);
+}
+
+button.secondary {
+  background: transparent;
+  color: #3a5f7a;
+  box-shadow: none;
+  border: 1px solid #bdd3e6;
+}
+
+button.secondary:hover {
+  background: rgba(91, 140, 184, 0.08);
+  transform: none;
+}
+
+/* Inputs */
+input, textarea, select {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1.5px solid #d7e3ed;
+  border-radius: 20px;
+  font-size: 1rem;
+  background: white;
+  transition: border 0.2s;
+  margin-bottom: 1.2rem;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #5b8cb8;
+  box-shadow: 0 0 0 4px rgba(91, 140, 184, 0.1);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: #2c4b66;
+}
+
+/* Badges de prioridad */
+.priority {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.priority-alta { background: #fee2e2; color: #b91c1c; }
+.priority-media { background: #fff3cd; color: #856404; }
+.priority-baja { background: #d1f0e8; color: #0b5e51; }

@@ -1,0 +1,64 @@
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>Gestor de Tareas</h2>
+      <p>Bienvenido, {{ getUserName() }}</p>
+    </div>
+
+    <button (click)="logout()">Cerrar sesión</button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters">
+    <button (click)="filter = 'all'">Todas</button>
+    <button (click)="filter = 'pending'">Pendientes</button>
+    <button (click)="filter = 'completed'">Completadas</button>
+
+    <button (click)="openNewTaskModal()">+ Nueva</button>
+  </div>
+
+  <!-- Lista -->
+  @if (filteredTasks.length === 0) {
+    <div class="empty">
+      <p>No hay tareas</p>
+    </div>
+  } @else {
+
+    @for (task of filteredTasks; track task.id) {
+      <div class="task" [class.completed]="task.completed">
+
+        <input
+          type="checkbox"
+          [checked]="task.completed"
+          (change)="toggleComplete(task)"
+        >
+
+        <div>
+          <h3>{{ task.title }}</h3>
+          <p>{{ task.description }}</p>
+
+          <span>{{ task.priority }}</span>
+          <small>{{ task.createdAt | date:'short' }}</small>
+        </div>
+
+        <div>
+          <button (click)="openEditTaskModal(task)">Editar</button>
+          <button (click)="deleteTask(task.id)">Eliminar</button>
+        </div>
+
+      </div>
+    }
+
+  }
+
+  <!-- Modal -->
+  @if (showModal) {
+    <app-task-modal
+      [task]="editingTask"
+      (close)="handleModalClose($event)"
+    />
+  }
+
+</div>

@@ -1,0 +1,90 @@
+<div class="overlay">
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <div class="title-icon">
+      <span class="material-symbols-outlined">person_add</span>
+    </div>
+
+    <h2>Crear Cuenta</h2>
+    <div>
+      <h4>Regístrate en el gestor de tareas</h4>
+    </div>
+
+    <!-- Nombre -->
+    <div>
+      <label>Nombre completo:</label>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Ingresa tu nombre"
+      >
+
+      @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+        <div>El nombre es obligatorio</div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label>Correo electrónico:</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="correo@ejemplo.com"
+      >
+
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <div>Email inválido</div>
+      }
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label>Contraseña:</label>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Mínimo 6 caracteres"
+      >
+
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+
+        @if (registerForm.get('password')?.errors?.['required']) {
+          <div>La contraseña es obligatoria</div>
+        }
+
+        @if (registerForm.get('password')?.errors?.['minlength']) {
+          <div>Mínimo 6 caracteres</div>
+        }
+      }
+    </div>
+
+    <!-- Confirm Password -->
+    <div>
+      <label>Confirmar contraseña:</label>
+      <input
+        type="password"
+        formControlName="confirmPassword"
+        placeholder="Repite tu contraseña"
+      >
+
+      @if (registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched) {
+        <div>Debes confirmar la contraseña</div>
+      }
+    </div>
+
+    <button type="submit" [disabled]="registerForm.invalid">
+      Registrarse
+    </button>
+
+    <div class="register">
+      <label>
+        ¿Ya tienes cuenta?
+        <a routerLink="/login">Inicia sesión</a>
+      </label>
+    </div>
+
+  </form>
+
+</div>

@@ -1,0 +1,53 @@
+<div class="overlay" (click)="cancel()">
+
+  <form
+    [formGroup]="taskForm"
+    (ngSubmit)="submit()"
+    (click)="$event.stopPropagation()"
+  >
+
+    <h2>
+      {{ task ? 'Editar Tarea' : 'Nueva Tarea' }}
+    </h2>
+
+    <!-- Título -->
+    <div>
+      <label>Título:</label>
+      <input formControlName="title">
+
+      @if (taskForm.get('title')?.invalid && taskForm.get('title')?.touched) {
+        <div>El título es obligatorio</div>
+      }
+    </div>
+
+    <!-- Descripción -->
+    <div>
+      <label>Descripción:</label>
+      <textarea formControlName="description"></textarea>
+
+      @if (taskForm.get('description')?.invalid && taskForm.get('description')?.touched) {
+        <div>La descripción es obligatoria</div>
+      }
+    </div>
+
+    <!-- Prioridad -->
+    <div>
+      <label>Prioridad:</label>
+      <select formControlName="priority">
+        <option value="Alta">Alta</option>
+        <option value="Media">Media</option>
+        <option value="Baja">Baja</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="cancel()">Cancelar</button>
+
+      <button type="submit" [disabled]="taskForm.invalid">
+        {{ task ? 'Guardar' : 'Crear' }}
+      </button>
+    </div>
+
+  </form>
+
+</div>
